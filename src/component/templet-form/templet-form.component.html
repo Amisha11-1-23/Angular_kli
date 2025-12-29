@@ -1,0 +1,176 @@
+<form class="row g-3 needs-validation" novalidate>
+  <div class="col-md-4">
+    <label for="validationCustom01">First name</label>
+    <input type="text" name="firstName" class="form-control" #fname="ngModel" [(ngModel)]="employeeObj.firstName" required minlength="3">
+    <div class="text-danger">
+    @if((fname.touched || fname.dirty) && fname.errors?.['required']){
+        <span>This is required</span><br/>
+    }@else if ((fname.touched || fname.dirty) && fname.errors?.['minlength'] ){
+    <span>Min 3 Char Required</span>
+    }
+    </div>
+  </div>
+  <div class="col-md-4">
+    <label for="validationCustom02" >Last name</label>
+    <input type="text" name="lastName" class="form-control" #lname="ngModel" [(ngModel)]="employeeObj.lastName" required minlength="3">
+     <div class="text-danger">
+    @if((lname.touched || lname.dirty) && lname.errors?.['required']){
+        <span>This is required</span><br/>
+    }@else if ((lname.touched || lname.dirty) && lname.errors?.['minlength'] ){
+    <span>Min 3 Char Required</span>
+    }
+    </div> 
+  </div>
+  <div class="col-md-4">
+    <label for="validationCustomUsername" >Username</label>
+    <div class="input-group has-validation" >
+      <input type="text" name="userName" class="form-control" class="form-control" 
+      [(ngModel)]="employeeObj.userName" #uname="ngModel" required pattern="^[A-Za-z][A-Za-z0-9._]{2,14}$">
+      
+       <div class="text-danger">
+    @if((uname.touched || uname.dirty) && uname.errors?.['required']){
+      <span>Username is required</span>
+    } @else if((uname.touched || uname.dirty) && uname.errors?.['pattern']){
+      <span>Username must start with a letter and be 3–15 chars (letters/numbers/._ only)</span>
+    }
+  </div>
+    </div>
+  </div>
+
+  <!-- PASSWORD -->
+<div class="col-md-4">
+  <label for="validationCustomUsername">Password</label>
+  <div class="input-group has-validation">
+    <input
+      type="password"
+      class="form-control"
+      name="password"
+      [(ngModel)]="employeeObj.password"
+      #pass="ngModel"
+      required
+      pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$"
+    />
+
+    <div class="text-danger">
+      @if((pass.touched || pass.dirty) && pass.errors?.['required']){
+        <span>Password is required</span>
+      } @else if((pass.touched || pass.dirty) && pass.errors?.['pattern']){
+        <span>Min 8 chars with 1 upper, 1 lower, 1 number, 1 special ($!%*?&)</span>
+      }
+    </div>
+  </div>
+</div>
+
+<!-- CONFIRM PASSWORD -->
+<div class="col-md-4">
+  <label for="validationCustomUsername">Confirm Password</label>
+  <div class="input-group has-validation">
+    <input
+      type="password"
+      class="form-control"
+      name="confirmPassword"
+      [(ngModel)]="employeeObj.confirmPassword"
+      #cpass="ngModel"
+      required
+      pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$"
+    />
+
+    <div class="text-danger">
+      @if((cpass.touched || cpass.dirty) && cpass.errors?.['required']){
+        <span>Confirm Password is required</span>
+      } @else if((cpass.touched || cpass.dirty) && cpass.errors?.['pattern']){
+        <span>Min 8 chars with 1 upper, 1 lower, 1 number, 1 special ($!%*?&)</span>
+      } @else if((cpass.touched || cpass.dirty)
+          && pass.valid
+          && cpass.valid
+          && employeeObj.password !== employeeObj.confirmPassword){
+        <span>Password and Confirm Password must match</span>
+      }
+    </div>
+  </div>
+</div>
+
+   
+  
+<div class="col-md-6">
+  <label for="validationCustom03">City</label>
+
+  <input type="text"
+         id="validationCustom03"
+         name="city"
+         class="form-control"
+         [(ngModel)]="employeeObj.city"
+         #city="ngModel"
+         required
+         minlength="3">
+
+  <div class="text-danger">
+    @if((city.touched || city.dirty) && city.errors?.['required']){
+      <span>City is required</span><br/>
+    } @else if((city.touched || city.dirty) && city.errors?.['minlength']){
+      <span>Min 3 Char Required</span>
+    }
+  </div>
+</div>
+
+  <div class="col-md-3">
+  <label for="validationCustom04">State</label>
+
+  <select id="validationCustom04"
+          class="form-select"
+          name="state"
+          [(ngModel)]="employeeObj.state"
+          #state="ngModel"
+          required>
+    <option value="" disabled selected>Choose...</option>
+    <option value="Maharastra">Maharastra</option>
+    <option value="Gujarat">Gujarat</option>
+    <option value="Rajasthan">Rajasthan</option>
+  </select>
+
+  <div class="text-danger">
+    @if((state.touched || state.dirty) && state.errors?.['required']){
+      <span>Please select state</span>
+    }
+  </div>
+</div>
+
+  <div class="col-md-3">
+  <label for="validationCustom05">Zip</label>
+
+  <input type="text"
+         id="validationCustom05"
+         class="form-control"
+         name="zip"
+         [(ngModel)]="employeeObj.zipCode"
+         #zip="ngModel"
+         required
+         pattern="^[0-9]+$">
+
+  <div class="text-danger">
+    @if((zip.touched || zip.dirty) && zip.errors?.['required']){
+      <span>Zip is required</span>
+    } @else if((zip.touched || zip.dirty) && zip.errors?.['pattern']){
+      <span>Zip must be numbers only</span>
+    }
+  </div>
+</div>
+
+  <div class="col-12">
+    <div class="form-check">
+      <input class="form-check-input" type="checkbox" value="" id="invalidCheck" required>
+      <label class="form-check-label" for="invalidCheck">
+        Agree to terms and conditions
+      </label>
+      <div class="invalid-feedback">
+        You must agree before submitting.
+      </div>
+    </div>
+  </div>
+  <div class="col-12">
+    <button class="btn btn-primary" type="submit" (click)="onSubmit()" [disabled]="formValue.invalid || employeeObj.password !== employeeObj.confirmPassword">Submit form</button>
+        <button class="btn btn-primary" type="submit" (click)="reset()">Rest form</button>
+
+  </div>
+
+</form>

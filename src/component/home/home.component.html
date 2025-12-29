@@ -1,0 +1,40 @@
+<app-alert [alertType]="'Success'"  [message]="'Hello from Home page'"></app-alert>
+<br/>
+<br/>
+
+<app-button [btnClass]="'btn btn-primary'" [btnText]="'Submit'"></app-button>
+
+<br/>
+<br/>
+<br/>
+
+
+<div class="row">
+<div class="col-4">
+    <h4>{{firstName}}</h4>
+    <div>{{inputType}}</div>
+    <input type="text" value="{{firstName}}">
+</div>
+
+<div class="col-4">
+    <h2>property Binding</h2>
+    <input type="text" [value]="LastName" >
+    <input type="text" [(ngModel)]="LastName" >
+
+    {{LastName}}
+
+    <button class="btn btn-success" (click)="changelastname()">Submit</button>
+    <h2>{{name()}}</h2>
+</div>
+
+<div class="col-4">
+    event binding
+    <!-- <button class="btn btn-success" (click)="showAlert('Welcome to angular 18')">Welcome</button> -->
+    <app-button [btnClass]="'btn btn-primary'" [btnText]="'Welcome'"></app-button>
+
+
+
+    <button class="btn btn-success" (click)="showAlert('Welcome Amisha')">Submit</button>
+</div>
+
+</div> 

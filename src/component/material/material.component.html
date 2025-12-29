@@ -1,0 +1,77 @@
+<mat-card class="card">
+  <h2 class="title">Registration Form</h2>
+
+  <form >
+    <!-- Full Name -->
+    <mat-form-field appearance="outline">
+      <input matInput formControlName="fullName" placeholder="Enter full name" />
+      <mat-error *ngIf="f.fullName.touched && f.fullName.hasError('required')">Full name is required</mat-error>
+      <mat-error *ngIf="f.fullName.touched && f.fullName.hasError('minlength')">Minimum 3 characters</mat-error>
+    </mat-form-field>
+
+    <!-- Email -->
+    <mat-form-field appearance="outline">
+      <mat-label>Email</mat-label>
+      <input matInput formControlName="email" placeholder="Enter email" />
+      <mat-error *ngIf="f.email.touched && f.email.hasError('required')">Email is required</mat-error>
+      <mat-error *ngIf="f.email.touched && f.email.hasError('email')">Enter valid email</mat-error>
+    </mat-form-field>
+
+    <!-- Mobile -->
+    <mat-form-field appearance="outline">
+      <mat-label>Mobile</mat-label>
+      <input matInput formControlName="mobile" placeholder="10 digit number" />
+      <mat-error *ngIf="f.mobile.touched && f.mobile.hasError('required')">Mobile is required</mat-error>
+      <mat-error *ngIf="f.mobile.touched && f.mobile.hasError('pattern')">Enter valid Indian mobile (starts 6-9)</mat-error>
+    </mat-form-field>
+
+    <!-- Gender -->
+    <mat-form-field appearance="outline">
+      <mat-label>Gender</mat-label>
+      <mat-select formControlName="gender" placeholder="Select Gender"  >
+        <mat-option value="M">Male</mat-option>
+        <mat-option value="F">Female</mat-option>
+        <mat-option value="O">Other</mat-option>
+      </mat-select>
+      <mat-error *ngIf="f.gender.touched && f.gender.hasError('required')">Gender is required</mat-error>
+    </mat-form-field>
+
+    <!-- Password -->
+    <mat-form-field appearance="outline">
+      <mat-label>Password</mat-label>
+      <input matInput formControlName="password" />
+      <button type="button" mat-icon-button matSuffix >
+        <!-- <mat-icon>{{ hidePass ? 'visibility_off' : 'visibility' }}</mat-icon> -->
+      </button>
+      <mat-error *ngIf="f.password.touched && f.password.hasError('required')">Password is required</mat-error>
+      <mat-error *ngIf="f.password.touched && f.password.hasError('minlength')">Minimum 8 characters</mat-error>
+    </mat-form-field>
+
+    <!-- Confirm Password -->
+    <mat-form-field appearance="outline">
+      <mat-label>Confirm Password</mat-label>
+      <input matInput formControlName="confirmPassword" />
+      <button type="button" mat-icon-button matSuffix >
+        <!-- <mat-icon>{{ hideConfirm ? 'visibility_off' : 'visibility' }}</mat-icon> -->
+      </button>
+
+      <mat-error *ngIf="f.confirmPassword.touched && f.confirmPassword.hasError('required')">
+        Confirm password is required
+      </mat-error>
+
+      <mat-error *ngIf="form.touched && form.hasError('passwordMismatch')">
+        Password and Confirm Password must match
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Terms -->
+    <mat-checkbox formControlName="terms">I accept Terms & Conditions</mat-checkbox>
+    <div class="error" *ngIf="f.terms.touched && f.terms.hasError('requiredTrue')">
+      Please accept terms
+    </div>
+
+    <button mat-raised-button type="submit">
+      Submit
+    </button>
+  </form>
+</mat-card>

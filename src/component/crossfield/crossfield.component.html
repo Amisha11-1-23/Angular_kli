@@ -1,0 +1,35 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+  <div>
+    <label>Age</label>
+    <input type="number" formControlName="age" />
+    <div class="text-danger" *ngIf="form.get('age')?.touched && form.get('age')?.errors?.['required']">
+      Age is required
+    </div>
+  </div>
+
+  <div style="margin-top:10px;">
+    <label>No. of Rooms</label>
+    <select formControlName="rooms">
+      <option value="" disabled>Select rooms</option>
+      <option value="1">1</option>
+      <option value="2">2</option>
+      <option value="3">3</option>
+      <option value="4">4</option>
+      <option value="5">5</option>
+    </select>
+
+    <div class="text-danger" *ngIf="form.get('rooms')?.touched && form.get('rooms')?.errors?.['required']">
+      Please select rooms
+    </div>
+
+    <div class="text-danger" *ngIf="form.get('age')?.touched && !isAdult">
+      Rooms selection allowed only for age 18+
+    </div>
+  </div>
+
+  <button type="submit" [disabled]="form.invalid" style="margin-top:10px;">
+    Submit
+  </button>
+
+</form>

@@ -1,0 +1,75 @@
+<div class="row">
+    <div class="col-4">
+        @if(isVisible1){
+        <div class="p-3 text-center bg-primary">
+             <h4>Angular 15</h4>
+        </div>
+        }
+    </div>
+
+    <div class="col-4">
+        <div class="p-3 text-center bg-primary">
+            @if(selectedCity=='Mumbai'){
+                <p>Welcome to mumbai</p>
+            } @else if (selectedCity=='Pune') {
+                <p>Welcome to Pune</p>
+            } @else{
+                <p>Welcome to Baroda</p>
+            }
+        </div>
+    </div>
+
+    <div class="col-4">
+        <input type="text" [(ngModel)]="dayNumber">
+    </div>
+    <div class="col-4">
+        Day Name is:
+        @switch (dayNumber) {
+            @case ('1') {
+                <span>Monday</span>
+            }
+            @case ('2') {
+                <span>Tuesday</span>
+            }
+            @default {
+                <span>Wrong selection</span>
+            }
+        }
+    </div>
+
+</div>
+<div class="row">
+    <div class="col-4"></div>
+       <div class="col-4">
+        <div style="display:flex; align-items:center">
+            <select [(ngModel)]="selectedCity">
+                <option value="">Select City</option>
+                <option value="Mumbai">Mumbai</option>
+                <option value="Pune">pune</option>
+                <option value="baroda">baroda</option>
+            </select>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-3">
+         <table class="table table-bordered">
+            <thead>
+                <th>Sr.No</th>
+                <th>Name</th>
+                <th>City</th>
+                <th>Status</th>
+            </thead>
+            <tbody>
+                @for (item of employeeList; track $index) {
+                <tr>
+                    <td>{{$index+1}}</td>
+                    <td>{{item.name}}</td>
+                    <td>{{item.city}}</td>
+                    <td>{{item.isVisble}}</td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

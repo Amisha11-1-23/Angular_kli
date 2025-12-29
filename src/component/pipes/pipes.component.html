@@ -1,0 +1,39 @@
+<div class="row">
+    <div class="col-4">
+        First Name: {{firstName}}<br/>
+        UpperCase ;{{firstName | uppercase }}
+    </div>
+
+    <div class="col-4">
+        First Name: {{firstName}}<br/>
+        LowerCase ;{{firstName | lowercase }}
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-4">
+       Date: {{todaysDate}}<br/>
+       Date Pipe: {{todaysDate|date}}<br/>
+        Date Pipe: {{todaysDate| date : 'dd-MM-YYYY'}}<br/>
+
+    </div>
+
+    <div class="col-4">
+       
+    </div>
+</div>
+
+
+
+<div class="row">
+    <div class="col-4">
+      Employee Data:{{employee}}<br/>
+      Employee Data:{{employee|json}}<br/>
+    Employee null Data:{{employee.state| nullpipe}}
+    </div>
+
+    <div class="col-4">
+       orignal Value:{{time}}<br/>
+    after pipe: {{time|async| date: 'hh:mm:ss'}}
+    </div>
+</div>
